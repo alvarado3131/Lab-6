@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Quality control
+fastqc sampleB_R1.fq.gz
+fastqc sampleB_R2.fq.gz
+
+# Trimming
+cutadapt -a AGATCGGAAG -A AGATCGGAAG -m 100 \
+-o sampleB_R1.out.fq.gz \
+-p sampleB_R2.out.fq.gz \
+sampleB_R1.fq.gz sampleB_R2.fq.gz
+
+# Alignment
+bwa mem reference.fa sampleB_R1.out.fq.gz sampleB_R2.out.fq.gz > sampleB.sam
+
+# SAM to BAM
+samtools view -S -b sampleB.sam > sampleB.bam
+
+# Sort BAM
+samtools sort sampleB.bam -o sampleB.sorted.bam
+
+# Index BAM
+samtools index sampleB.sorted.bam
+
+# mpileup
+bcftools mpileup -Ou -f reference.fa sampleB.sorted.bam > sampleB.mpileup
+
+# Variant calling
+bcftools call -mv -Ob -o variantsB.bcf sampleB.mpileup
+
+# Convert BCF to VCF
+bcftools view variantsB.bcf > variantsB.vcf
+
+# Summary of variants
+bcftools stats variantsB.vcf > summaryB.txt
+
