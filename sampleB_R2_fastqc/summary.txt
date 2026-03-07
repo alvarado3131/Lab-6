@@ -1,0 +1,11 @@
+PASS	Basic Statistics	sampleB_R2.fq.gz
+PASS	Per base sequence quality	sampleB_R2.fq.gz
+PASS	Per tile sequence quality	sampleB_R2.fq.gz
+PASS	Per sequence quality scores	sampleB_R2.fq.gz
+PASS	Per base sequence content	sampleB_R2.fq.gz
+FAIL	Per sequence GC content	sampleB_R2.fq.gz
+PASS	Per base N content	sampleB_R2.fq.gz
+WARN	Sequence Length Distribution	sampleB_R2.fq.gz
+FAIL	Sequence Duplication Levels	sampleB_R2.fq.gz
+WARN	Overrepresented sequences	sampleB_R2.fq.gz
+PASS	Adapter Content	sampleB_R2.fq.gz
